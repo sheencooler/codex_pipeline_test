@@ -64,6 +64,30 @@ tests/
    uv run pytest
    ```
 
+## Verification
+
+Run the ingest command twice:
+
+```bash
+uv run python -m backend.ingest --csv data/sample.csv
+uv run python -m backend.ingest --csv data/sample.csv
+```
+
+Expected behavior:
+
+- Each run prints `Ingested 50 rows into raw_events`
+- The second run does not create duplicate rows
+
+Then run:
+
+```bash
+uv run pytest
+```
+
+Expected result:
+
+- `2 passed`
+
 ## Expected Ingest Output
 
 ```text
